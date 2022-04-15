@@ -1,4 +1,3 @@
-# Pasta REST API Documentation
 Last update: 2022-04-15
 
 ## Disclaimer
