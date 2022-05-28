@@ -1,4 +1,4 @@
-Last update: 2022-04-15
+Last update: 2022-05-28
 
 ## Disclaimer
 This document describes available endpoints for Pasta REST API v1(.0.0).
@@ -72,7 +72,7 @@ No parameters used here.
 | Name       | Type    | Description                                                 |
 |------------|---------|-------------------------------------------------------------|
 | uuid       | string  | Pasta UUID                                                  |
-| author     | object  | Author name                                                 |
+| author     | string  | Author name                                                 |
 | content    | string  | The body of your pasta                                      |
 | language   | string  | Syntax to use for code coloring; Null if not applicable     |
 | encrypted  | boolean | Indicates if this pasta is (was) encrypted                  |
@@ -87,6 +87,25 @@ No parameters used here.
 > Notice: To make life harder for bots guessing UUIDs and/or passwords, wrong password also means 404. This
 > is to prevent enumerating pastas and bruteforcing passwords for them, **not** make your life using the
 > API harder.
+
+### Getting a diff between a pasta and it's parent
+`GET /p/diff/{uuid}/{parentUuid}[?key={key}][&parentKey={parentKey}`
+
+#### Parameters
+No parameters used here.
+
+#### Responses
+**200 OK** - Succesfully retrieved a pasta
+| Name       | Type    | Description                                                 |
+|------------|---------|-------------------------------------------------------------|
+| pasta      | object  | Pasta object                                                |
+| parent     | object  | Pata object                                                 |
+| diff       | string  | A `diff -u` compatible diff string                          |
+
+**404 Not Found** - Cannot find pasta with that UUID/password combination
+| Name            | Type   | Description                                                        |
+|-----------------|--------|--------------------------------------------------------------------|
+| message         | string | Error message; A brief description what is wrong with your request |
 
 ## Examples
 
